@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS PiTaFi — Azhar Tech School Engineering Workbench</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        pitafi: {
+                            obsidian: '#090d16',
+                            panel: '#111827',
+                            surface: '#182234',
+                            border: '#25334d',
+                            cyan: '#06b6d4',
+                            cyanBright: '#22d3ee',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e',
+                            emerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        code, pre, textarea.code-input {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.35);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .workbench-grid {
+            background-image: radial-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-pitafi-obsidian dark:text-slate-100 min-h-screen flex flex-col selection:bg-pitafi-cyan selection:text-slate-950">
+
+    <!-- Toast Banner -->
+    <div id="pitafi-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-pitafi-panel text-white border border-pitafi-cyan/50 shadow-2xl text-xs sm:text-sm font-semibold">
+        <i class="fas fa-bolt text-pitafi-cyanBright"></i>
+        <span id="pitafi-toast-text">Ready</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP COMMAND HEADER (ATS PiTaFi IDENTITY)                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-pitafi-panel/95 backdrop-blur border-b border-slate-200 dark:border-pitafi-border">
+        <div class="px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <!-- Left: Drawer Toggle + ATS PiTaFi Emblem -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="toggleNavRail()" class="lg:hidden p-2 rounded-lg bg-slate-200/80 dark:bg-pitafi-surface text-slate-800 dark:text-slate-200 hover:border-pitafi-cyan border border-transparent" aria-label="Toggle Navigation">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+                <a href="#" onclick="switchMode('learn'); return false;" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pitafi-cyan to-blue-600 flex items-center justify-center text-slate-950 font-extrabold text-sm shadow-md shadow-cyan-500/20 group-hover:scale-105 transition">
+                        ATS
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">ATS PiTaFi</span>
+                            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-pitafi-amber/20 text-amber-600 dark:text-pitafi-amber border border-pitafi-amber/40">v2.6</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Azhar Tech School • Engineering Workbench</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center: Command Search -->
+            <div class="relative flex-1 max-w-md">
+                <div class="relative">
+                    <i class="fas fa-terminal absolute left-3 top-2.5 text-pitafi-cyan text-xs"></i>
+                    <input type="text" id="pitafi-search" oninput="runTopicSearch()" onfocus="runTopicSearch()" placeholder="Search data types, strings, int, OOP, SQL, loops..." class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs sm:text-sm bg-slate-100 dark:bg-pitafi-surface border border-slate-200 dark:border-pitafi-border text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-pitafi-cyan">
+                </div>
+                <div id="pitafi-search-menu" class="hidden absolute left-0 right-0 mt-1.5 rounded-xl bg-white dark:bg-pitafi-panel border border-slate-200 dark:border-pitafi-border shadow-2xl max-h-80 overflow-y-auto z-50"></div>
+            </div>
+
+            <!-- Right: Sandbox, API Lab, Quiz & Theme -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="openSandbox(activeLang, null)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pitafi-cyan hover:bg-pitafi-cyanBright text-slate-950 font-extrabold text-xs shadow-sm transition">
+                    <i class="fas fa-play"></i>
+                    <span class="hidden sm:inline">Code Runner</span>
+                </button>
+                <button onclick="openApiSandbox()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-slate-300 dark:border-pitafi-border text-slate-800 dark:text-slate-100 font-bold text-xs transition">
+                    <i class="fas fa-satellite-dish text-pitafi-amber"></i>
+                    <span>API Lab</span>
+                </button>
+                <button onclick="switchMode('quiz')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-slate-300 dark:border-pitafi-border text-slate-800 dark:text-slate-100 font-bold text-xs transition">
+                    <i class="fas fa-check-double text-pitafi-emerald"></i>
+                    <span>Quiz (60)</span>
+                </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-transparent text-slate-700 dark:text-slate-200 transition" title="Theme Toggle">
+                    <i class="fas fa-moon dark:hidden text-xs"></i>
+                    <i class="fas fa-sun hidden dark:inline text-pitafi-amber text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Language Selector Strip (12 Languages) -->
+        <div id="language-strip" class="px-3 sm:px-6 py-2 bg-slate-50 dark:bg-pitafi-obsidian/90 border-t border-slate-200 dark:border-pitafi-border flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <!-- Populated by JS -->
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN WORKSPACE: COLLAPSIBLE RAIL + LESSON / QUIZ CANVAS               -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex relative workbench-grid">
+        <div id="rail-backdrop" onclick="toggleNavRail()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+
+        <!-- Left Module Rail -->
+        <aside id="nav-rail" class="fixed lg:static inset-y-0 left-0 z-30 w-72 bg-white dark:bg-pitafi-panel border-r border-slate-200 dark:border-pitafi-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shrink-0 pt-24 lg:pt-0">
+            <div class="p-4 border-b border-slate-200 dark:border-pitafi-border">
+                <div class="flex items-center justify-between">
+                    <span id="rail-lang-badge" class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-pitafi-cyan/15 text-cyan-700 dark:text-pitafi-cyanBright">PYTHON TRACK</span>
+                    <span id="rail-progress-pct" class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">0%</span>
+                </div>
+                <h2 id="rail-lang-title" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1.5">Python Modules</h2>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-pitafi-surface mt-2.5 overflow-hidden">
+                    <div id="rail-progress-fill" class="h-full bg-gradient-to-r from-pitafi-cyan to-pitafi-emerald transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="rail-chapters" class="flex-1 overflow-y-auto p-2.5 space-y-1">
+                <!-- Chapters injected here -->
+            </div>
+
+            <div class="p-3 border-t border-slate-200 dark:border-pitafi-border space-y-2">
+                <button onclick="openApiSandbox()" class="w-full py-2 px-3 rounded-xl bg-pitafi-surface hover:bg-slate-800 text-slate-100 border border-pitafi-border text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-plug text-pitafi-cyan"></i> Test Live Public APIs
+                </button>
+                <button onclick="switchMode('quiz', activeLang)" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-pitafi-cyan to-blue-600 hover:opacity-95 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fas fa-trophy"></i> <span id="rail-quiz-label">Python Practice Quiz</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Primary Workspace Canvas -->
+        <main class="flex-1 min-w-0 p-4 sm:p-7">
+            <!-- MODE 1: LESSON READER -->
+            <section id="learn-mode" class="max-w-4xl mx-auto space-y-6">
+                <!-- Top Meta & Progress Control -->
+                <div class="rounded-2xl bg-white dark:bg-pitafi-panel border border-slate-200 dark:border-pitafi-border p-4 sm:p-6 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2 text-xs font-mono">
+                            <span id="meta-lang" class="px-2.5 py-1 rounded-lg bg-pitafi-cyan/15 text-cyan-700 dark:text-pitafi-cyanBright font-bold">PYTHON</span>
+                            <span class="text-slate-400">/</span>
+                            <span id="meta-chapter" class="text-slate-600 dark:text-slate-300">1. Introduction & Syntax</span>
+                        </div>
+                        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-pitafi-surface border border-slate-200 dark:border-pitafi-border cursor-pointer text-xs font-bold select-none">
+                            <input type="checkbox" id="chapter-done-check" onchange="toggleDone()" class="accent-cyan-500 w-4 h-4 rounded">
+                            <span>Completed</span>
+                        </label>
+                    </div>
+
+                    <h1 id="lesson-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Python — 1. Introduction & Syntax
+                    </h1>
+
+                    <!-- Prev / Run / Next Bar -->
+                    <div class="mt-5 pt-4 border-t border-slate-200 dark:border-pitafi-border flex items-center justify-between gap-2">
+                        <button onclick="stepChapter(-1)" id="prev-chap-btn" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-slate-300 dark:border-pitafi-border disabled:opacity-40 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                            <i class="fas fa-arrow-left"></i> Prev
+                        </button>
+                        <button onclick="openSandbox(activeLang, activeChapter)" class="px-4 py-2 rounded-xl bg-pitafi-cyan hover:bg-pitafi-cyanBright text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow transition">
+                            <i class="fas fa-code"></i> Try Code in Runner
+                        </button>
+                        <button onclick="stepChapter(1)" id="next-chap-btn" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-slate-300 dark:border-pitafi-border disabled:opacity-40 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Lesson Body -->
+                <div id="lesson-body" class="space-y-6"></div>
+
+                <!-- Footer -->
+                <footer class="rounded-2xl bg-white dark:bg-pitafi-panel border border-slate-200 dark:border-pitafi-border p-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                    <span class="font-extrabold text-slate-800 dark:text-slate-200">ATS PiTaFi</span> — Azhar Tech School Workbench • 12 Languages, Data Types, OOP, 60 MCQs & Real Error-Aware Code Runner.
+                </footer>
+            </section>
+
+            <!-- MODE 2: INTERACTIVE QUIZ ARENA (60 MCQs) -->
+            <section id="quiz-mode" class="hidden max-w-4xl mx-auto space-y-6">
+                <div class="rounded-2xl bg-white dark:bg-pitafi-panel border border-slate-200 dark:border-pitafi-border p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase text-pitafi-cyan">ATS PiTaFi Assessment</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">Programming & OOP Quiz Bank</h1>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">60 multiple-choice questions across 12 languages with instant grading and explanations.</p>
+                    </div>
+                    <button onclick="switchMode('learn')" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-pitafi-surface hover:border-pitafi-cyan border border-slate-300 dark:border-pitafi-border text-xs sm:text-sm font-bold flex items-center gap-2">
+                        <i class="fas fa-book"></i> Back to Lessons
+                    </button>
+                </div>
+
+                <div class="rounded-2xl bg-white dark:bg-pitafi-panel border border-slate-200 dark:border-pitafi-border p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <label for="quiz-filter-select" class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Language:</label>
+                        <select id="quiz-filter-select" onchange="drawQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-pitafi-surface border border-slate-300 dark:border-pitafi-border text-xs sm:text-sm font-bold focus:outline-none focus:border-pitafi-cyan">
+                            <option value="all">All 12 Languages (60 MCQs)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-bold">Score: <strong id="quiz-score" class="text-pitafi-cyan text-lg">0</strong> / <span id="quiz-out-of">60</span></span>
+                        <button onclick="clearQuiz()" class="px-3 py-1.5 rounded-xl bg-pitafi-rose hover:bg-rose-600 text-white text-xs font-bold transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-list" class="space-y-4"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: REAL ERROR-AWARE LIVE CODE RUNNER & SANDBOX                  -->
+    <!-- ===================================================================== -->
+    <div id="runner-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="w-full max-w-6xl h-[92vh] rounded-2xl bg-pitafi-panel border border-pitafi-border shadow-2xl flex flex-col overflow-hidden text-slate-100">
+            <!-- Top Bar -->
+            <div class="px-4 py-3 bg-pitafi-obsidian border-b border-pitafi-border flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-pitafi-cyan text-slate-950 font-extrabold text-xs">PiTaFi RUNNER</span>
+                    <select id="runner-lang" onchange="onRunnerLangChange(this.value)" class="px-3 py-1.5 rounded-xl bg-pitafi-surface border border-pitafi-border text-xs font-bold text-white focus:outline-none focus:border-pitafi-cyan"></select>
+                    <span id="runner-file" class="hidden sm:inline text-xs font-mono text-slate-400">main.py</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="runSandboxCode()" id="runner-exec-btn" class="px-4 py-1.5 rounded-xl bg-pitafi-emerald hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+                        <i class="fas fa-play"></i> Run Code
+                    </button>
+                    <button onclick="closeSandbox()" class="px-3 py-1.5 rounded-xl bg-pitafi-surface hover:bg-pitafi-rose text-white text-xs sm:text-sm font-bold transition">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Split Editor + Console / Preview -->
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0">
+                <!-- Editor -->
+                <div class="flex flex-col border-b lg:border-b-0 lg:border-r border-pitafi-border min-h-[220px]">
+                    <div class="px-4 py-2 bg-pitafi-surface/70 border-b border-pitafi-border flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>SOURCE CODE</span>
+                        <span>Syntax & Typo Checker Active</span>
+                    </div>
+                    <textarea id="runner-editor" spellcheck="false" class="code-input flex-1 w-full p-4 bg-[#080c14] text-cyan-100 text-xs sm:text-sm leading-relaxed resize-none focus:outline-none"></textarea>
+                </div>
+
+                <!-- Output -->
+   
